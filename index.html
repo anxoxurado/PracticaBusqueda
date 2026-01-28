@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Repostería - Búsqueda y Filtros</title>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <h1>Repostería "Dulce Chihuahua" - Práctica de Búsqueda y Filtros</h1>
+
+    <!-- 1. Búsqueda simple con input search y botón submit -->
+    <section class="search-section">
+        <h2>Búsqueda Simple</h2>
+        <label for="searchInput">Buscar producto:</label>
+        <input type="search" id="searchInput" placeholder="Ej: gorditas, conchas...">
+        <button onclick="performSimpleSearch()">Submit</button>
+        <div id="results"></div>
+    </section>
+
+    <!-- 2. Filtros avanzados -->
+    <section class="filter-section">
+        <h2>Filtros Avanzados</h2>
+        <label> Categoría:
+            <select id="categoryFilter">
+                <option value="">Todas</option>
+                <option value="pan dulce">Pan Dulce</option>
+                <option value="gorditas">Gorditas</option>
+                <option value="dulces">Dulces Tradicionales</option>
+            </select>
+        </label>
+        <label>Precio Mínimo: <input type="number" id="minPrice" min="0" value="0"></label>
+        <label>Precio Máximo: <input type="number" id="maxPrice" min="0" value="200"></label>
+        <label>Palabra clave: <input type="text" id="keywordFilter" placeholder="Ej: nata, chocolate"></label>
+        <label><input type="checkbox" id="inStockOnly"> Solo en inventario</label>
+        <button onclick="performAdvancedFilter()">Filtrar</button>
+        <div id="filteredResults"></div>
+    </section>
+
+    <!-- 3. Autocomplete de nombres -->
+    <section class="autocomplete-section">
+        <h2>Buscar por Nombre (Autocompletado)</h2>
+        <label for="nameInput">Escribe el nombre del usuario:</label>
+        <input type="text" id="nameInput" placeholder="Ej: Juan Astolfo" oninput="showAutocomplete()">
+        <div id="autocompleteResults"></div>
+    </section>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>
